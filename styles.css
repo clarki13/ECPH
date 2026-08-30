@@ -94,14 +94,14 @@ a {
   z-index: 1;
 }
 
-/* Header Navbar */
+/* Header Navbar & Logo Branding */
 .nav {
   position: sticky;
   top: 0;
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 16px 7%;
+  padding: 12px 7%;
   background: rgba(6, 9, 17, 0.85);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--line);
@@ -112,26 +112,30 @@ a {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-.brand-mark {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  background: linear-gradient(135deg, var(--amber), var(--amber-deep));
-  box-shadow: 0 0 20px rgba(245, 158, 11, 0.9);
-  animation: pulseGlow 3s infinite alternate;
+.brand-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.3));
+  transition: transform 0.3s ease;
 }
 
-.brand strong {
+.brand:hover .brand-logo {
+  transform: scale(1.05);
+}
+
+.brand-text strong {
   display: block;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   color: var(--amber);
+  line-height: 1.2;
 }
 
-.brand small {
+.brand-text small {
   color: var(--dim);
   font-size: 11px;
 }
@@ -712,6 +716,7 @@ h2 {
 }
 
 @media (max-width: 900px) {
+  .brand-logo { height: 34px; }
   .nav-links, .btn-nav { display: none; }
   .menu-btn { display: block; margin-left: auto; }
   .cards.three, .steps, .stats, .update-grid, .check-grid, .rejection-list {
