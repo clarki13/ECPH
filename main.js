@@ -1,10 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Three.js Background Animation - Cyber Robot Head with Egocentric POV Headmount
+  // 1. Intersection Observer for Smooth Scroll Animations
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: "0px 0px -50px 0px"
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+  // 2. Three.js Background Animation - Abstract Geometric Wireframe Orb & Ring
   const canvas = document.getElementById("scene");
   if (canvas && window.THREE) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-    camera.position.set(0, 0.2, 7.5);
+    camera.position.set(0, 0.2, 7.2);
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -13,122 +29,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    const robotGroup = new THREE.Group();
-    scene.add(robotGroup);
+    const group = new THREE.Group();
+    scene.add(group);
 
-    // 1. Helmet / Head Base
-    const headGeo = new THREE.BoxGeometry(1.7, 1.9, 1.8, 4, 4, 4);
-    const headMat = new THREE.MeshStandardMaterial({
-      color: "#0f172a",
-      metalness: 0.85,
+    const amber = new THREE.Color("#f59e0b");
+    const geo = new THREE.IcosahedronGeometry(1.55, 1);
+    const mat = new THREE.MeshStandardMaterial({
+      color: amber,
+      emissive: new THREE.Color("#d97706"),
+      emissiveIntensity: 0.55,
+      metalness: 0.35,
       roughness: 0.25,
-      wireframe: false,
-    });
-    const head = new THREE.Mesh(headGeo, headMat);
-    robotGroup.add(head);
-
-    // Wireframe Overlay for Cyber Aesthetic
-    const wireGeo = new THREE.BoxGeometry(1.72, 1.92, 1.82, 2, 2, 2);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: "#f59e0b",
       wireframe: true,
-      transparent: true,
-      opacity: 0.25,
     });
-    const wireframe = new THREE.Mesh(wireGeo, wireMat);
-    robotGroup.add(wireframe);
+    const core = new THREE.Mesh(geo, mat);
+    group.add(core);
 
-    // 2. Cyber Visor (Eyes/Goggles)
-    const visorGeo = new THREE.BoxGeometry(1.65, 0.45, 0.5);
-    const visorMat = new THREE.MeshStandardMaterial({
-      color: "#fbbf24",
-      emissive: "#d97706",
-      emissiveIntensity: 0.95,
-      metalness: 0.9,
-      roughness: 0.1,
-    });
-    const visor = new THREE.Mesh(visorGeo, visorMat);
-    visor.position.set(0, 0.1, 0.75);
-    robotGroup.add(visor);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(2.35, 0.035, 16, 120),
+      new THREE.MeshStandardMaterial({
+        color: "#fbbf24",
+        emissive: amber,
+        emissiveIntensity: 0.8,
+        metalness: 0.6,
+        roughness: 0.2,
+      })
+    );
+    ring.rotation.x = Math.PI / 2.4;
+    group.add(ring);
 
-    // 3. Egocentric Headmount Camera Assembly (Center Forehead POV Cam)
-    const mountBaseGeo = new THREE.CylinderGeometry(0.28, 0.35, 0.45, 24);
-    const mountMat = new THREE.MeshStandardMaterial({
-      color: "#334155",
-      metalness: 0.9,
-      roughness: 0.2,
-    });
-    const mountBase = new THREE.Mesh(mountBaseGeo, mountMat);
-    mountBase.rotation.x = Math.PI / 2;
-    mountBase.position.set(0, 0.75, 0.9);
-    robotGroup.add(mountBase);
-
-    // Outer Camera Ring
-    const lensRingGeo = new THREE.TorusGeometry(0.22, 0.04, 16, 32);
-    const lensRingMat = new THREE.MeshStandardMaterial({
-      color: "#fbbf24",
-      emissive: "#f59e0b",
-      emissiveIntensity: 0.5,
-      metalness: 0.95,
-      roughness: 0.1,
-    });
-    const lensRing = new THREE.Mesh(lensRingGeo, lensRingMat);
-    lensRing.position.set(0, 0.75, 1.13);
-    robotGroup.add(lensRing);
-
-    // Glowing Camera Lens (Egocentric POV Eye)
-    const lensGlassGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.05, 32);
-    const lensGlassMat = new THREE.MeshStandardMaterial({
-      color: "#38bdf8",
-      emissive: "#0284c7",
-      emissiveIntensity: 1.2,
-      roughness: 0.0,
-    });
-    const lensGlass = new THREE.Mesh(lensGlassGeo, lensGlassMat);
-    lensGlass.rotation.x = Math.PI / 2;
-    lensGlass.position.set(0, 0.75, 1.14);
-    robotGroup.add(lensGlass);
-
-    // Lens Recording Status Indicator (Red Dot)
-    const recDotGeo = new THREE.SphereGeometry(0.04, 16, 16);
-    const recDotMat = new THREE.MeshBasicMaterial({ color: "#ef4444" });
-    const recDot = new THREE.Mesh(recDotGeo, recDotMat);
-    recDot.position.set(0.26, 0.92, 1.05);
-    robotGroup.add(recDot);
-
-    // 4. Headband / Headmount Straps
-    const strapGeo = new THREE.TorusGeometry(1.15, 0.07, 16, 64);
-    const strapMat = new THREE.MeshStandardMaterial({
-      color: "#f59e0b",
-      metalness: 0.6,
-      roughness: 0.4,
-    });
-    const strap = new THREE.Mesh(strapGeo, strapMat);
-    strap.rotation.x = Math.PI / 2;
-    strap.position.set(0, 0.45, 0);
-    robotGroup.add(strap);
-
-    // 5. Side Audio/Sensor Nodes (Earpieces)
-    const earGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.25, 24);
-    const earMat = new THREE.MeshStandardMaterial({
-      color: "#475569",
-      metalness: 0.85,
-      roughness: 0.2,
-    });
-
-    const leftEar = new THREE.Mesh(earGeo, earMat);
-    leftEar.rotation.z = Math.PI / 2;
-    leftEar.position.set(0.92, 0.1, 0);
-    robotGroup.add(leftEar);
-
-    const rightEar = new THREE.Mesh(earGeo, earMat);
-    rightEar.rotation.z = Math.PI / 2;
-    rightEar.position.set(-0.92, 0.1, 0);
-    robotGroup.add(rightEar);
-
-    // Floating Particles HUD Effect
     const particles = new THREE.BufferGeometry();
-    const count = 350;
+    const count = 420;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
       positions[i * 3] = (Math.random() - 0.5) * 12;
@@ -142,23 +73,20 @@ document.addEventListener("DOMContentLoaded", () => {
         color: "#fbbf24",
         size: 0.035,
         transparent: true,
-        opacity: 0.6,
+        opacity: 0.7,
       })
     );
     scene.add(dots);
 
-    // Lighting
-    scene.add(new THREE.AmbientLight("#94a3b8", 0.6));
+    scene.add(new THREE.AmbientLight("#94a3b8", 0.5));
+    const key = new THREE.PointLight("#f59e0b", 18, 20);
+    key.position.set(2.5, 2, 4);
+    scene.add(key);
+    const fill = new THREE.PointLight("#38bdf8", 4, 18);
+    fill.position.set(-4, -1, 2);
+    scene.add(fill);
 
-    const keyLight = new THREE.PointLight("#f59e0b", 22, 25);
-    keyLight.position.set(3, 3, 5);
-    scene.add(keyLight);
-
-    const cyanRimLight = new THREE.PointLight("#38bdf8", 12, 20);
-    cyanRimLight.position.set(-4, -1, 3);
-    scene.add(cyanRimLight);
-
-    robotGroup.position.set(2.1, 0.1, 0);
+    group.position.set(2.1, 0.15, 0);
 
     function resize() {
       const hero = canvas.parentElement;
@@ -175,44 +103,39 @@ document.addEventListener("DOMContentLoaded", () => {
     let mx = 0;
     let my = 0;
     window.addEventListener("pointermove", (event) => {
-      mx = (event.clientX / window.innerWidth - 0.5) * 0.5;
+      mx = (event.clientX / window.innerWidth - 0.5) * 0.4;
       my = (event.clientY / window.innerHeight - 0.5) * 0.3;
     });
 
     const clock = new THREE.Clock();
     function tick() {
       const t = clock.getElapsedTime();
-
-      // Floating and tracking animation
-      robotGroup.position.y = 0.1 + Math.sin(t * 1.5) * 0.12;
-      robotGroup.rotation.y += (mx - robotGroup.rotation.y) * 0.05;
-      robotGroup.rotation.x += (my - robotGroup.rotation.x) * 0.05;
-
-      // Pulse red recording dot
-      recDotMat.opacity = 0.4 + Math.sin(t * 4) * 0.6;
-
+      core.rotation.y = t * 0.28;
+      core.rotation.x = t * 0.12;
+      ring.rotation.z = t * 0.18;
+      group.rotation.y += (mx - group.rotation.y) * 0.04;
+      group.rotation.x += (my - group.rotation.x) * 0.04;
       dots.rotation.y = t * 0.02;
-
       renderer.render(scene, camera);
       requestAnimationFrame(tick);
     }
     tick();
   }
 
-  // Card Tilt Animation
+  // 3. 3D Tilt Effect on Cards
   document.querySelectorAll(".tilt").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       const r = card.getBoundingClientRect();
       const x = (event.clientX - r.left) / r.width - 0.5;
       const y = (event.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateY(-4px)`;
     });
     card.addEventListener("pointerleave", () => {
-      card.style.transform = "perspective(900px) rotateX(0) rotateY(0)";
+      card.style.transform = "perspective(900px) rotateX(0) rotateY(0) translateY(0)";
     });
   });
 
-  // Guidelines Tab Switcher
+  // 4. Tab Switcher
   const tabs = document.querySelectorAll(".guide-tab");
   const panels = document.querySelectorAll(".guide-panel");
 
@@ -237,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Mobile Navigation Menu Toggle
+  // 5. Mobile Menu Toggle
   const menuBtn = document.querySelector(".menu-btn");
   const links = document.querySelector(".nav-links");
   if (menuBtn && links) {
