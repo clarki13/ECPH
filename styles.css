@@ -39,7 +39,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -111,29 +111,37 @@ a {
   z-index: 1;
 }
 
-/* Header Navbar & Logo Branding */
+/* ==========================================================================
+   HEADER & NAVBAR STYLES
+   ========================================================================== */
 .nav {
   position: sticky;
   top: 0;
+  background: rgba(6, 9, 17, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 12px 7%;
-  background: rgba(6, 9, 17, 0.85);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--line);
-  z-index: 10;
-  transition: all 0.3s ease;
+  justify-content: space-between;
+  padding: 14px 7%;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .brand-logo {
-  height: 42px;
+  height: 38px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.3));
@@ -141,12 +149,12 @@ a {
 }
 
 .brand:hover .brand-logo {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .brand-text strong {
   display: block;
-  font-size: 14px;
+  font-size: 13.5px;
   letter-spacing: 0.05em;
   color: var(--amber);
   line-height: 1.2;
@@ -154,31 +162,33 @@ a {
 
 .brand-text small {
   color: var(--dim);
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .nav-links {
-  margin-left: auto;
   display: flex;
-  gap: 22px;
-  font-size: 13px;
+  align-items: center;
+  gap: 24px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
 }
 
 .nav-links a {
   position: relative;
+  padding: 4px 0;
   transition: color 0.3s ease;
 }
 
 .nav-links a::after {
   content: '';
   position: absolute;
-  bottom: -4px;
+  bottom: 0;
   left: 0;
   width: 0%;
   height: 2px;
   background: var(--amber-bright);
+  border-radius: 2px;
   transition: width 0.3s ease;
 }
 
@@ -188,6 +198,30 @@ a {
 
 .nav-links a:hover::after {
   width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.menu-btn span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--amber-bright);
+  margin: 4px 0;
+  transition: all 0.3s ease;
 }
 
 /* Status Badge & Pulse */
@@ -823,21 +857,86 @@ h2 {
   font-size: 13px;
 }
 
+/* ==========================================================================
+   FOOTER STYLES
+   ========================================================================== */
 .footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 28px 7%;
-  border-top: 1px solid rgba(245, 158, 11, 0.15);
-  color: #64748b;
-  font-size: 12px;
-  background: #060911;
+  background: #04060c;
+  border-top: 1px solid var(--line);
+  padding: 60px 7% 28px;
+  color: var(--dim);
+  font-size: 13px;
 }
 
-.footer strong {
-  display: block;
-  color: #94a3b8;
-  margin-bottom: 4px;
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-desc {
+  color: #64748b;
+  line-height: 1.6;
+  font-size: 13px;
+  max-width: 360px;
+  margin: 0;
+}
+
+.footer-heading {
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: var(--dim);
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--amber-bright);
+}
+
+.footer-bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-subtext {
+  color: var(--dim);
+  font-weight: 600;
 }
 
 @keyframes pulseGlow {
@@ -847,10 +946,14 @@ h2 {
 
 @media (max-width: 900px) {
   .brand-logo { height: 34px; }
-  .nav-links, .btn-nav { display: none; }
-  .menu-btn { display: block; margin-left: auto; }
-  .cards.three, .steps, .stats, .update-grid, .check-grid, .rejection-list, .schedule-grid {
+  .nav-links { display: none; }
+  .menu-btn { display: block; }
+  .cards.three, .steps, .stats, .update-grid, .check-grid, .rejection-list, .schedule-grid, .footer-container {
     grid-template-columns: 1fr;
   }
-  .footer { flex-direction: column; }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
 }
