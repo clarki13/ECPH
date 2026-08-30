@@ -654,114 +654,47 @@ h2 {
   margin: 0;
 }
 
-/* Calculator Card */
-.calc-card {
-  max-width: 780px;
+/* Schedule Card Styling */
+.schedule-card {
+  max-width: 800px;
   margin: 0 auto;
-  padding: 36px;
+  padding: 32px;
   display: grid;
-  gap: 28px;
-}
-
-.slider-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.hours-badge {
-  background: var(--amber);
-  color: #060911;
-  padding: 4px 14px;
-  border-radius: 20px;
-  font-weight: 800;
-  font-size: 14px;
-}
-
-input[type="range"] {
-  width: 100%;
-  accent-color: var(--amber);
-  height: 8px;
-  background: var(--slate);
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.calc-results {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.res-box {
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid var(--line-subtle);
-  padding: 20px;
-  border-radius: 16px;
-  text-align: center;
-}
-
-.res-box.highlight {
-  border-color: var(--line);
-  background: rgba(245, 158, 11, 0.08);
-}
-
-.res-box span {
-  display: block;
-  font-size: 12px;
-  color: var(--dim);
-  margin-bottom: 6px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.res-box strong {
-  font-size: 1.8rem;
-  color: var(--amber-bright);
-}
-
-/* Schedule Section Styling */
-.schedule-box {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px;
-}
-
-.schedule-box h4 {
-  margin: 0 0 16px;
-  color: var(--amber-bright);
-  font-size: 1.1rem;
+  gap: 20px;
 }
 
 .schedule-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 18px;
 }
 
 .sched-item {
-  background: rgba(30, 41, 59, 0.5);
+  background: rgba(30, 41, 59, 0.6);
   border: 1px solid var(--line-subtle);
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  transition: border-color 0.3s ease;
+}
+
+.sched-item:hover {
+  border-color: var(--line);
 }
 
 .sched-label {
   font-size: 12px;
   color: var(--dim);
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .sched-item strong {
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .payout-tag {
@@ -769,10 +702,10 @@ input[type="range"] {
   margin-top: 4px;
   background: rgba(245, 158, 11, 0.15);
   color: var(--amber-bright);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  padding: 4px 10px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 6px 12px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   width: fit-content;
 }
@@ -780,7 +713,7 @@ input[type="range"] {
 .calc-disclaimer {
   background: rgba(15, 23, 42, 0.8);
   border-left: 3px solid var(--amber);
-  padding: 14px 18px;
+  padding: 16px 20px;
   border-radius: 8px;
   font-size: 13px;
   color: var(--muted);
@@ -916,7 +849,7 @@ input[type="range"] {
   .brand-logo { height: 34px; }
   .nav-links, .btn-nav { display: none; }
   .menu-btn { display: block; margin-left: auto; }
-  .cards.three, .steps, .stats, .update-grid, .check-grid, .rejection-list, .calc-results, .schedule-grid {
+  .cards.three, .steps, .stats, .update-grid, .check-grid, .rejection-list, .schedule-grid {
     grid-template-columns: 1fr;
   }
   .footer { flex-direction: column; }
