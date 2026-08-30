@@ -6,6 +6,7 @@
   --amber-bright: #fbbf24;
   --amber-deep: #d97706;
   --red-accent: #ef4444;
+  --green-accent: #22c55e;
   --text: #ffffff;
   --muted: #cbd5e1;
   --dim: #94a3b8;
@@ -18,6 +19,22 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--slate);
+  border-radius: 5px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber-deep);
 }
 
 html {
@@ -143,7 +160,7 @@ a {
 .nav-links {
   margin-left: auto;
   display: flex;
-  gap: 24px;
+  gap: 22px;
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
@@ -171,6 +188,35 @@ a {
 
 .nav-links a:hover::after {
   width: 100%;
+}
+
+/* Status Badge & Pulse */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--green-accent);
+  box-shadow: 0 0 10px var(--green-accent);
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Gradient Text */
+.text-gradient {
+  background: linear-gradient(135deg, var(--amber-bright) 0%, var(--amber) 50%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Animated Buttons */
@@ -608,38 +654,189 @@ h2 {
   margin: 0;
 }
 
-/* Pay Card */
-.pay {
-  padding-top: 0;
+/* Calculator Card */
+.calc-card {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 36px;
+  display: grid;
+  gap: 28px;
 }
 
-.pay-card {
-  background: linear-gradient(135deg, var(--amber) 0%, var(--amber-deep) 100%);
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.hours-badge {
+  background: var(--amber);
   color: #060911;
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: 0 15px 35px rgba(245, 158, 11, 0.25);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--amber);
+  height: 8px;
+  background: var(--slate);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.calc-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.res-box {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid var(--line-subtle);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.res-box.highlight {
+  border-color: var(--line);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.res-box span {
+  display: block;
+  font-size: 12px;
+  color: var(--dim);
+  margin-bottom: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.res-box strong {
+  font-size: 1.8rem;
+  color: var(--amber-bright);
+}
+
+/* Schedule Section Styling */
+.schedule-box {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.schedule-box h4 {
+  margin: 0 0 16px;
+  color: var(--amber-bright);
+  font-size: 1.1rem;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sched-item {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sched-label {
+  font-size: 12px;
+  color: var(--dim);
+  font-weight: 700;
+}
+
+.sched-item strong {
+  color: #fff;
+  font-size: 15px;
+}
+
+.payout-tag {
+  display: inline-block;
+  margin-top: 4px;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--amber-bright);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  width: fit-content;
+}
+
+.calc-disclaimer {
+  background: rgba(15, 23, 42, 0.8);
+  border-left: 3px solid var(--amber);
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.calc-disclaimer p {
+  margin: 0;
+}
+
+/* FAQ Accordion */
+.faq-accordion {
+  display: grid;
+  gap: 14px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  padding: 18px 24px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.faq-item summary {
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  outline: none;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 20px;
+  color: var(--amber);
   transition: transform 0.3s ease;
 }
 
-.pay-card:hover {
-  transform: scale(1.01);
+.faq-item[open] summary::after {
+  content: '−';
+  transform: rotate(180deg);
 }
 
-.rate {
-  font-size: clamp(2.5rem, 5vw, 4.2rem);
-  font-weight: 800;
-  margin: 8px 0;
-}
-
-.rate span {
-  font-size: 0.45em;
-}
-
-.pay-card p:last-child {
-  color: rgba(6, 9, 17, 0.9);
-  font-weight: 600;
-  max-width: 520px;
+.faq-item p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
 }
 
 /* Join Portal CTA */
@@ -719,7 +916,7 @@ h2 {
   .brand-logo { height: 34px; }
   .nav-links, .btn-nav { display: none; }
   .menu-btn { display: block; margin-left: auto; }
-  .cards.three, .steps, .stats, .update-grid, .check-grid, .rejection-list {
+  .cards.three, .steps, .stats, .update-grid, .check-grid, .rejection-list, .calc-results, .schedule-grid {
     grid-template-columns: 1fr;
   }
   .footer { flex-direction: column; }
