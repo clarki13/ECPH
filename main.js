@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-  // 2. Three.js Background Animation - Abstract Geometric Wireframe Orb & Ring
+  // 2. Three.js Background Animation - Abstract Wireframe Orb & Ring
   const canvas = document.getElementById("scene");
   if (canvas && window.THREE) {
     const scene = new THREE.Scene();
