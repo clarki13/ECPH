@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Task Category Guidelines Tab Switcher
+  // Guidelines Tab Switcher
   const tabs = document.querySelectorAll(".guide-tab");
   const panels = document.querySelectorAll(".guide-panel");
 
@@ -144,24 +144,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Application Form Handler
-  const form = document.getElementById("apply-form");
-  const status = document.getElementById("form-status");
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const name = String(data.get("name") || "").trim();
-      const email = String(data.get("email") || "").trim();
-      if (!name || !email) {
-        status.textContent = "Please add your name and email.";
-        return;
-      }
-      status.textContent = "Application noted. Join Discord while we process onboarding.";
-      form.reset();
-    });
-  }
-
   // Mobile Navigation Menu Toggle
   const menuBtn = document.querySelector(".menu-btn");
   const links = document.querySelector(".nav-links");
@@ -173,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
       links.style.position = "absolute";
       links.style.top = "64px";
       links.style.right = "7%";
-      links.style.background = "#111827";
+      links.style.background = "#0f172a";
       links.style.padding = "16px";
       links.style.borderRadius = "12px";
       links.style.border = "1px solid rgba(245, 158, 11, 0.25)";
